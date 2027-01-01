@@ -1,0 +1,19 @@
+name: Build LightMusic APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - run: unzip -oq part1.zip && unzip -oq part2.zip
+      - run: cd BitChord-main && chmod +x gradlew && ./gradlew :app:assembleProdDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LightMusic-apk
+          path: BitChord-main/app/build/outputs/apk/prod/debug/*.apk
